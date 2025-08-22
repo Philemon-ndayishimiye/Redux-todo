@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "./app/store/todoStore";
 import React, { useState } from "react";
-import { addTodo, removeTodo } from "./app/feature/TodoSlice";
+import { addTodo, removeTodo, toggleComplete } from "./app/feature/TodoSlice";
 
 function App() {
   const [title, setTtitle] = useState("");
@@ -13,6 +13,8 @@ function App() {
 
     dispatch(addTodo({ title }), setTtitle(""));
   };
+
+  console.log(Todos);
 
   return (
     <div>
@@ -34,12 +36,23 @@ function App() {
       <div className="my-[30px] bg-gray-50">
         {Todos.map((todo) => (
           <div key={todo.id}>
-            <h1>{todo.title}</h1>
+            <h1
+              className={`${
+                todo.complete === true
+                  ? "line-through text-black"
+                  : "text-gray-500"
+              } cursor-pointer`}
+              onClick={() => {
+                dispatch(toggleComplete(todo.id));
+              }}
+            >
+              {todo.title}
+            </h1>
             <button
               onClick={() => {
                 dispatch(removeTodo(todo.id));
               }}
-              className="border bg-red-500"
+              className="border bg-red-500 cursor-pointer"
             >
               delete
             </button>

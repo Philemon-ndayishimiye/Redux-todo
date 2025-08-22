@@ -23,11 +23,16 @@ const todoSlice = createSlice({
     },
 
     toggleComplete: (state, action: PayloadAction<number>) => {
-      state.Todos.map((todo) =>
-        todo.id === action.payload
-          ? todo.complete === !false
-          : todo.complete === false
-      );
+      state.Todos = state.Todos.map((todo) => {
+        if (todo.id === action.payload) {
+          return {
+            ...todo,
+            complete: !todo.complete,
+          };
+        } else {
+          return todo;
+        }
+      });
     },
   },
 });
