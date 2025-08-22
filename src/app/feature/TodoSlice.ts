@@ -19,7 +19,7 @@ const todoSlice = createSlice({
     },
 
     removeTodo: (state, action: PayloadAction<number>) => {
-      state.Todos.filter((todo) => todo.id !== action.payload);
+      state.Todos = state.Todos.filter((todo) => todo.id !== action.payload);
     },
 
     toggleComplete: (state, action: PayloadAction<number>) => {
@@ -31,3 +31,9 @@ const todoSlice = createSlice({
     },
   },
 });
+
+// export our reducers and actions
+
+export const { addTodo, removeTodo, toggleComplete } = todoSlice.actions;
+
+export default todoSlice.reducer;
